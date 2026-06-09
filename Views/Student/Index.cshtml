@@ -1,0 +1,27 @@
+﻿@model List<StudentManagementSystem.Models.Student>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Student List</h1>
+
+<p><a asp-controller="Student" asp-action="Create">Add New Student</a></p>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Course</th>
+    </tr>
+
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.Id</td>
+            <td>@student.Name</td>
+            <td>@student.Age</td>
+            <td>@student.Course</td>
+        </tr>
+    }
+</table>
